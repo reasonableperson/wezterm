@@ -251,19 +251,6 @@ impl<'a> Performer<'a> {
 
     pub fn perform(&mut self, action: Action) {
         debug!("perform {:?}", action);
-        if self.suppress_initial_title_change {
-            match &action {
-                Action::OperatingSystemCommand(osc) => match **osc {
-                    OperatingSystemCommand::SetIconNameAndWindowTitle(_) => {
-                        debug!("suppressed {:?}", osc);
-                        self.suppress_initial_title_change = false;
-                        return;
-                    }
-                    _ => {}
-                },
-                _ => {}
-            }
-        }
         match action {
             Action::Print(c) => self.print(c),
             Action::PrintString(s) => {
@@ -717,7 +704,6 @@ impl<'a> Performer<'a> {
                 self.bidi_hint.take();
                 self.unicode_version = self.config.unicode_version();
                 self.unicode_version_stack.clear();
-                self.suppress_initial_title_change = false;
                 self.accumulating_title.take();
                 self.progress = Progress::default();
 

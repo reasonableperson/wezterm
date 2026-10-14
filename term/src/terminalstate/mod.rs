@@ -382,11 +382,6 @@ pub struct TerminalState {
     unicode_version_stack: Vec<UnicodeVersionStackEntry>,
 
     enable_conpty_quirks: bool,
-    /// On Windows, the ConPTY layer emits an OSC sequence to
-    /// set the title shortly after it starts up.
-    /// We don't want that, so we use this flag to remember
-    /// whether we want to skip it or not.
-    suppress_initial_title_change: bool,
 
     accumulating_title: Option<String>,
 
@@ -586,7 +581,6 @@ impl TerminalState {
             seqno,
             unicode_version,
             unicode_version_stack: vec![],
-            suppress_initial_title_change: false,
             enable_conpty_quirks: false,
             accumulating_title: None,
             lost_focus_seqno: seqno,
@@ -600,7 +594,6 @@ impl TerminalState {
 
     pub fn enable_conpty_quirks(&mut self) {
         self.enable_conpty_quirks = true;
-        self.suppress_initial_title_change = true;
     }
 
     pub fn current_seqno(&self) -> SequenceNo {
